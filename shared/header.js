@@ -4,7 +4,7 @@
   const ROOT = 'https://dai3gamechu.github.io/';
   const links = {
     event: ROOT+'dls_tool_hub/', daily: ROOT+'daily_mission_tool/',
-    tower: ROOT+'watchtower_route_calculator/', tc: ROOT+'tc_calculator/',
+    tower: ROOT+'watchtower_route_calculator/', tc_simulator: ROOT+'tc_simulator/', tc: ROOT+'tc_calculator/',
     cement: ROOT+'ir_watchtower_calculator/', ir_store: ROOT+'sim_ir_store/',
     mission: ROOT+'mission_guide/', ar_store: ROOT+'sim_ar_store/', tide_store: ROOT+'sim_tide_store/'
   };
@@ -15,7 +15,10 @@
   const dropItem = (key, label) => `<a href="${links[key]}"${page === key ? ' aria-current="page"' : ''}>${label}</a>`;
   const group = (title, entries) => `<details class="dls-gh-group"><summary>${title} ▾</summary><div class="dls-gh-drop">${entries.map(([key,label])=>dropItem(key,label)).join('')}</div></details>`;
   const navContents = () => item('event','イベント') + item('daily','日課') +
-    group('トップ司令官', [['tc','TC計算ツール']]) +
+    group('トップ司令官', [
+      ['tc_simulator','TC総合シミュレーター'],
+      ['tc','TC計算ツール']
+    ]) +
     group('群島',[
       ['tower','見張り台ルート計算'],
       ['ar_store','ジャーニーストア交換シミュレーター']
