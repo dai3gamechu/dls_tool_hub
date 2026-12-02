@@ -321,10 +321,10 @@
       "name": "荒野のレーサー",
       "category": "個人対抗イベント",
       "anchor": "2026-11-18",
-      "everyDays": 14,
+      "everyDays": 28,
       "duration": 1,
       "notes": "",
-      "frequency": "隔週"
+      "frequency": "4週間ごと"
     },
     {
       "name": "秘密の武器庫",
