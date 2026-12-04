@@ -1,0 +1,152 @@
+/* Christmas theme: opt-in only by five taps on the brand. Original heart styles retained. */
+body[data-christmas-mode="on"]{
+ color-scheme:dark!important;
+ color:#ffefce!important;
+ background:
+  radial-gradient(ellipse 80% 34% at 50% 2%,#135641 0%,transparent 78%),
+  radial-gradient(ellipse 28% 42% at -5% 36%,#63301c55 0%,transparent 92%),
+  radial-gradient(ellipse 55% 34% at 98% 65%,#20775b55 0%,transparent 85%),
+  repeating-linear-gradient(135deg,#062920 0px,#062920 46px,#082f25 47px,#082f25 92px)!important;
+}
+body[data-christmas-mode="on"] .app{position:relative;z-index:1;max-width:1420px;padding-top:27px}
+body[data-christmas-mode="on"] #dls-global-header{
+ position:relative;z-index:5;color:#ffecc1!important;
+ background:linear-gradient(115deg,#741b25 0%,#570e1a 33%,#073b2e 65%,#092e28 100%)!important;
+ border-bottom:3px solid #bf8b42!important;
+ box-shadow:0 7px 27px #0008,inset 0 -1px #ffdf8b88;
+}
+body[data-christmas-mode="on"] #dls-global-header::after{
+ content:"❄  ✦  ❄  ✧  ❄";position:absolute;right:24px;top:8px;
+ color:#ffdf98;letter-spacing:12px;font-size:12px;pointer-events:none;opacity:.55;
+}
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-brand-title{color:#ffe7a3!important;text-shadow:0 2px 9px #e5a34470;font-family:Georgia,"Yu Mincho",serif}
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-brand-sub{color:#f4d8af!important}
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-nav,body[data-christmas-mode="on"] #dls-global-header .dls-gh-mobile-nav.is-open{border-color:#c9995966!important}
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-iconbtn,
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-link,
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-nav summary,
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-mobile-nav summary{
+ background:linear-gradient(160deg,#195744,#063729)!important;border:1px solid #bb974e!important;
+ color:#ffe6ad!important;box-shadow:inset 0 1px #f8dfa33d,0 2px 6px #0004;
+}
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-link[aria-current="page"]{background:linear-gradient(145deg,#9f2635,#641422)!important;border-color:#e0b96c!important;color:#fff3d0!important}
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-drop{background:#0d3028!important;border-color:#d0a35e!important;color:#fdf0d2!important}
+body[data-christmas-mode="on"] #dls-global-header .dls-gh-drop a:hover{background:#285745!important}
+/* A-1 layout: original calendar flow is retained, no tall hero area. */
+.christmas-hero{display:none}
+body[data-christmas-mode="on"] .app{isolation:isolate}
+body[data-christmas-mode="on"] .app::before{
+ content:"";
+ position:absolute;
+ top:-24px;
+ right:-10px;
+ width:min(37vw,510px);
+ aspect-ratio:1086 / 1448;
+ background:url("../assets/christmas-character-cutout.png") no-repeat center top / contain;
+ opacity:1;
+ pointer-events:none;
+ z-index:0;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 99%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 79%,transparent 99%);
+}
+/* Shift only the history teaser, keeping its click handler and content intact. */
+body[data-christmas-mode="on"] .top{position:relative;z-index:1;min-height:170px}
+body[data-christmas-mode="on"] .top .update-teaser{
+ position:absolute;
+ top:1px;
+ right:clamp(320px,36vw,505px);
+ width:250px;
+ max-width:250px;
+ min-width:0;
+ z-index:2;
+}
+/* A-2: Open the right side for the character when notices are visible.
+   The notice card stays in normal document flow; its height grows naturally.
+   Calendar and other themes retain full width. */
+@media(min-width:921px){
+ body[data-christmas-mode="on"] #noticePanel:not([hidden]){
+  width:calc(100% - clamp(320px,34vw,485px));
+  max-width:70%;
+  margin-right:auto;
+ }
+ body[data-christmas-mode="on"] #noticePanel .notice-heading{
+  flex-wrap:wrap;
+  row-gap:10px;
+ }
+ body[data-christmas-mode="on"] #noticePanel .notice-copy-actions{
+  flex-wrap:wrap;
+ }
+}
+/* Content cards always cover the decorative lower body; never narrow the calendar. */
+body[data-christmas-mode="on"] #noticePanel,
+body[data-christmas-mode="on"] .shell,
+body[data-christmas-mode="on"] .foot{position:relative;z-index:2}
+body[data-christmas-mode="on"] .top{padding:14px 10px 12px;border-bottom:1px solid #b893573e}
+body[data-christmas-mode="on"] h1,body[data-christmas-mode="on"] h2,body[data-christmas-mode="on"] .period{color:#ffe4a4!important}
+body[data-christmas-mode="on"] .eyebrow{color:#eac176!important}
+body[data-christmas-mode="on"] .muted,body[data-christmas-mode="on"] .fine,body[data-christmas-mode="on"] .foot,body[data-christmas-mode="on"] .utc-now{color:#ddcdb0!important}
+body[data-christmas-mode="on"] .card{
+ background:linear-gradient(160deg,#123b31,#0b2c27 85%)!important;
+ border:1px solid #b98c4d!important;
+ box-shadow:0 12px 35px #0007,inset 0 1px #efc7753b;
+}
+body[data-christmas-mode="on"] .card h2{border-bottom-color:#b98c4d}
+body[data-christmas-mode="on"] .btn,body[data-christmas-mode="on"] .control button,
+body[data-christmas-mode="on"] .legend button,
+body[data-christmas-mode="on"] .display-settings,
+body[data-christmas-mode="on"] .sorting select{
+ background:#1b4b3d!important;color:#ffedca!important;border-color:#ae905b!important;
+}
+body[data-christmas-mode="on"] .btn:hover,body[data-christmas-mode="on"] .legend button:hover{background:#2a6250!important}
+body[data-christmas-mode="on"] .control button.active,body[data-christmas-mode="on"] .btn.primary,body[data-christmas-mode="on"] .legend button.active{
+ background:#8b2835!important;color:#fff1ce!important;border-color:#e4b768!important;
+}
+body[data-christmas-mode="on"] .week{border-color:#bd995a!important;background:#102b26!important}
+body[data-christmas-mode="on"] .weekheader,body[data-christmas-mode="on"] .mhead{background:#802735!important}
+body[data-christmas-mode="on"] .weekheader .labelcell,body[data-christmas-mode="on"] .weekheader .dayhead,
+body[data-christmas-mode="on"] .weekheader .dayhead span,body[data-christmas-mode="on"] .weekheader .dayhead strong,
+body[data-christmas-mode="on"] .mhead{color:#ffe7b1!important}
+body[data-christmas-mode="on"] .dayhead,body[data-christmas-mode="on"] .daycell{border-left-color:#8d785a!important}
+body[data-christmas-mode="on"] .evrow{background:#153d33!important;border-top-color:#496655!important}
+body[data-christmas-mode="on"] .evrow:nth-child(odd){background:#10342d!important}
+body[data-christmas-mode="on"] .evname,body[data-christmas-mode="on"] .mnum{color:#fff1d0!important}
+body[data-christmas-mode="on"] .evname small{color:#cfbda0!important}
+body[data-christmas-mode="on"] .dayhead.today,body[data-christmas-mode="on"] .daycell.today{background:#654b2b77!important;border-left-color:#e4bd67!important;border-right-color:#e4bd67!important}
+body[data-christmas-mode="on"] .dayhead.today{box-shadow:inset 0 3px #f0d38b!important;border-top-color:#f0d38b!important}
+body[data-christmas-mode="on"] .dayhead.today:after{color:#ffdf9c!important}
+body[data-christmas-mode="on"] .month{background:#12362d!important;border-color:#a68552!important}
+body[data-christmas-mode="on"] .mday{background:#174235!important;border-color:#436b54!important;opacity:1}
+body[data-christmas-mode="on"] .mday.other{opacity:.42}
+body[data-christmas-mode="on"] .mday.today{background:#5b352d!important;box-shadow:inset 0 0 0 2px #e2b86c}
+body[data-christmas-mode="on"] .display-settings{background:#13372f!important}
+body[data-christmas-mode="on"] .display-settings-current,body[data-christmas-mode="on"] .notice-entry-message,body[data-christmas-mode="on"] .detailrow span{color:#d9c5a7!important}
+body[data-christmas-mode="on"] .note{background:#1b4e3d!important;color:#f0dec0!important;border-left-color:#d9b260!important}
+body[data-christmas-mode="on"] .modal{background:#11372e!important;color:#fff1cf!important;border:2px solid #d6ac66!important;box-shadow:0 22px 70px #000c}
+body[data-christmas-mode="on"] .modal input,body[data-christmas-mode="on"] .modal select,body[data-christmas-mode="on"] .modal textarea{background:#163f33!important;color:#fff1ce!important;border-color:#b89865!important}
+body[data-christmas-mode="on"] .notice-entry,body[data-christmas-mode="on"] .orderitem{border-bottom-color:#7d7257!important}
+body[data-christmas-mode="on"] .notice-entry-link,body[data-christmas-mode="on"] .status{color:#eac57b!important}
+body[data-christmas-mode="on"] .version-history,body[data-christmas-mode="on"] .update-teaser{border-color:#c09b5c!important}
+body[data-christmas-mode="on"] .update-teaser{background:linear-gradient(140deg,#68222b,#174736)!important}
+body[data-christmas-mode="on"] #dls-global-footer{color:#ddc8a4!important}
+@media(max-width:1120px){
+ body[data-christmas-mode="on"] .app::before{right:-12px;width:min(34vw,380px)}
+ body[data-christmas-mode="on"] .top .update-teaser{right:clamp(265px,34vw,390px);width:224px;max-width:224px;padding:13px 13px 12px}
+}
+@media(max-width:920px){
+ body[data-christmas-mode="on"] #noticePanel:not([hidden]){width:100%;max-width:none}
+
+ body[data-christmas-mode="on"] .app::before{width:clamp(220px,31vw,285px);top:-7px}
+ body[data-christmas-mode="on"] .top .update-teaser{right:clamp(218px,32vw,300px);width:210px;max-width:210px}
+}
+@media(max-width:720px){
+ body[data-christmas-mode="on"] .app{padding-top:12px}
+ body[data-christmas-mode="on"] .app::before{top:-2px;right:-15px;width:clamp(145px,38vw,210px);opacity:.8;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 85%);mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 85%)}
+ body[data-christmas-mode="on"] .top{align-items:stretch;min-height:0}
+ body[data-christmas-mode="on"] .top .update-teaser{position:relative;top:auto;right:auto;width:min(70%,270px);max-width:270px;min-width:0;z-index:2}
+ body[data-christmas-mode="on"] #dls-global-header::after{display:none}
+}
+@media(max-width:480px){
+ body[data-christmas-mode="on"] .app::before{right:-25px;top:2px;width:150px;opacity:.62}
+ body[data-christmas-mode="on"] .top .update-teaser{width:calc(100% - 65px);max-width:260px}
+}
+@media(prefers-reduced-motion:reduce){body[data-christmas-mode="on"] *{scroll-behavior:auto!important}}
