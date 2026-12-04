@@ -19,7 +19,7 @@
   }catch(_){/* missing or blocked audio must never affect UI */}
  }
  function setSyk(on,announce){
-  if(on){document.body.dataset.sykMode='on';delete document.body.dataset.heartMode;}
+  if(on){document.body.dataset.sykMode='on';delete document.body.dataset.heartMode;delete document.body.dataset.christmasMode;}
   else delete document.body.dataset.sykMode;
   store(on);renderButton();
   if(on&&announce)play('activate');
