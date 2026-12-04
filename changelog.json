@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "currentVersion": "1.5.2",
+  "currentVersion": "1.6.0",
   "releases": [
+    {
+      "version": "1.6.0",
+      "date": "2026-12-04",
+      "title": "画面デザイン「クリスマス」モードを実装",
+      "changes": [
+        "【DLS TOOL HUB】を5回タップすると、出現します。なお、ここで利用している画像はゲーム内の画像を拝借したものとなります。"
+      ]
+    },
     {
       "version": "1.5.2",
       "date": "2026-12-02",
