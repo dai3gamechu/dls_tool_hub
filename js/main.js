@@ -83,6 +83,9 @@ async function loadSharedEvents(){
     // repeatUntil は最後の開催日（UTC、含む）。指定された場合だけ期間を制限する。
     // 既存の repeatFrom / firstOccurrence の検証とは独立して適用する。
    for(const event of base){
+     if(Object.hasOwn(event,'startFrom')&&!validDate(event.startFrom)){
+      throw new Error(event.name+' の startFrom は YYYY-MM-DD の有効な日付にしてください');
+     }
      if(Object.hasOwn(event,'repeatUntil')&&!validDate(event.repeatUntil)){
       throw new Error(event.name+' の repeatUntil は YYYY-MM-DD の有効な日付にしてください');
      }
@@ -116,26 +119,29 @@ async function loadSharedEvents(){
 
 // 定期イベントの開催回を共通生成。追加フィールドがないイベントは従来と同じ無期限周期計算。
 // firstOccurrence は初回だけの開催日、repeatFrom は通常周期の開始日。
-// repeatUntil は最終開催日（UTC、含む）。開催回全体がこの日までに終了する場合だけ生成する。
+// startFrom は開催回の開始日下限（UTC、含む）。repeatUntil は最終開催日（UTC、含む）。
+// 開始前の開催回は生成しない。終了日は開催回全体が収まる場合だけ生成する。
 function eventOccurrences(event,a,b){
  const output=[];
  const base=dateUTC(event.anchor),stride=event.everyDays*dayMS;
  if(!Number.isFinite(base)||!Number.isFinite(stride)||stride<=0)return output;
+ const startFrom=typeof event.startFrom==='string'?dateUTC(event.startFrom):-Infinity;
  const repeatFrom=typeof event.repeatFrom==='string'?dateUTC(event.repeatFrom):null;
  const hasRepeat=Number.isFinite(repeatFrom);
  const until=typeof event.repeatUntil==='string'?dateUTC(event.repeatUntil)+dayMS:Infinity;
- const startN=Math.floor((a-base-event.duration*dayMS)/stride)-1;
+ const startN=Math.max(Math.floor((a-base-event.duration*dayMS)/stride)-1,
+  Number.isFinite(startFrom)?Math.ceil((startFrom-base)/stride): -Infinity);
  const endN=Math.min(Math.ceil((b-base)/stride)+1,
   Number.isFinite(until)?Math.floor((until-base-event.duration*dayMS)/stride):Infinity);
  for(let n=startN;n<=endN;n++){
   const start=base+n*stride,end=start+event.duration*dayMS;
-  if(hasRepeat&&start<repeatFrom)continue;
+  if(start<startFrom||(hasRepeat&&start<repeatFrom))continue;
   if(end>a&&start<b&&end<=until)output.push({start,end,duration:event.duration});
  }
  const first=event.firstOccurrence;
  if(hasRepeat&&first&&typeof first.anchor==='string'&&Number.isInteger(first.duration)&&first.duration>0){
   const start=dateUTC(first.anchor),end=start+first.duration*dayMS;
-  if(end>a&&start<b&&end<=until)output.push({start,end,duration:first.duration});
+  if(start>=startFrom&&end>a&&start<b&&end<=until)output.push({start,end,duration:first.duration});
  }
  return output.sort((x,y)=>x.start-y.start);
 }
