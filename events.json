@@ -95,6 +95,7 @@
       "name": "荒野の覇者",
       "category": "同盟対抗＆戦闘イベント",
       "anchor": "2026-11-18",
+      "startFrom": "2026-11-18",
       "everyDays": 28,
       "duration": 5,
       "notes": "ジャングル…？",
@@ -331,10 +332,10 @@
       "name": "秘密の武器庫",
       "category": "個人イベント（対抗無し）",
       "anchor": "2026-11-20",
-      "everyDays": 28,
+      "everyDays": 14,
       "duration": 3,
       "notes": "一定数アイテムがたまるまでは、のんびりやり過ごす。",
-      "frequency": "4週間ごと"
+      "frequency": "隔週"
     },
     {
       "name": "エクスペディション",
