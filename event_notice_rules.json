@@ -63,6 +63,34 @@
         }
       ]
     },
+    "荒野の覇者（旧仕様）": {
+      "notifications": [
+        {
+          "day": 0,
+          "level": "info",
+          "title": "本日は荒野の覇者の登録日です",
+          "message": ""
+        },
+        {
+          "day": 2,
+          "level": "info",
+          "title": "本日から荒野の覇者の戦闘が始まります！",
+          "message": ""
+        },
+        {
+          "day": "last",
+          "level": "warning",
+          "title": "本日は荒野の覇者の最終日です！",
+          "message": ""
+        },
+        {
+          "day": "after",
+          "level": "important",
+          "title": "荒野の覇者の報酬交換は本日まで！",
+          "message": "交換忘れがないか確認してください。"
+        }
+      ]
+    },
     "荒野の覇者": {
       "notifications": [
         {
